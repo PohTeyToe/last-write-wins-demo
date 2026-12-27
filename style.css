@@ -30,7 +30,7 @@ main {width:min(89%,1190px);margin:auto}
 #poster {display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:clamp(12px,2.8vh,36px) 0 clamp(18px,4vh,42px)}
 header,.presets,.presets>div,.actions,.actions>a,#switch,.edit,.decisions,.decisions>span,.patch>div {display:flex;align-items:center}
 header,.presets,.actions {justify-content:space-between}
-header {font:italic 19px/1.3 var(--serif);border-bottom:2px solid;padding-bottom:10px}
+header {min-height:56px;font:italic 19px/1.3 var(--serif);border-bottom:2px solid;padding-bottom:10px}
 header span {white-space:nowrap}
 header a {font-style:normal;font-weight:bold}
 #motion {min-width:44px;min-height:44px;border:1.5px solid;border-radius:50%;display:grid;place-items:center}
@@ -40,7 +40,7 @@ header a {font-style:normal;font-weight:bold}
 #motion[data-state=replay]:before {border:0;width:24px;height:24px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='none' stroke='black' stroke-width='2.3' d='M4 10a8.5 8.5 0 1 1 1 7M4 3v7h7'/%3E%3C/svg%3E") center / contain no-repeat}
 .intro {text-align:center;margin:auto 0;padding:clamp(18px,3.6vh,58px) 0 10px}
 h1,h2 {font-family:var(--serif);line-height:1.07;letter-spacing:-.025em;text-wrap:balance}
-h1 {overflow-wrap:anywhere;font-size:clamp(40px,min(5.48vw,9.4vh),75px);margin-bottom:14px}
+h1 {overflow-wrap:anywhere;font-size:clamp(40px,min(5.48vw,9.4vh),75px);margin:10px 0 8px}
 h1 em {color:var(--accent);white-space:nowrap}
 .intro p {font-size:clamp(18px,1.7vw,24px)}
 .intro .note {font-size:clamp(14px,1.2vw,16px);color:var(--muted);margin-top:6px}
@@ -53,11 +53,11 @@ h1 em {color:var(--accent);white-space:nowrap}
 .presets button {min-height:44px;padding:0 14px;border:1px solid #b1a994;border-radius:32px;line-height:1.1;font-size:15px;font-weight:600}
 .presets button:hover {background:#f7ebce}
 .presets button[aria-pressed=true] {color:var(--paper);background:var(--ink);border-color:var(--ink)}
-.edit {gap:13px;flex-wrap:wrap;min-height:64px;padding:10px 0;border-bottom:1px solid #afa58d}
+.edit {position:relative;gap:13px;flex-wrap:wrap;min-height:64px;padding:10px 0;border-bottom:1px solid #afa58d}
 .edit label {cursor:text;display:grid;place-items:center;width:36px;aspect-ratio:1;border:1.5px solid var(--ink);border-radius:7px;color:white;font:bold 20px var(--mono);background:var(--blue);transform:rotate(-4deg)}
 #edit-b label {background:var(--accent);transform:rotate(3deg)}
 .field {flex:1;min-width:0;position:relative;container-type:inline-size}
-.field>div,.field input {width:100%;font:600 clamp(12px,calc((100cqw - 29px)/var(--chars,25)/.602),32px)/1.3 var(--mono);font-variant-ligatures:none;letter-spacing:0;white-space:pre;height:45px;padding:0 28px 0 0;display:flex;align-items:center}
+.field>div,.field input {width:100%;font:600 clamp(13px,calc((100cqw - 29px)/var(--chars,25)/.602),32px)/1.3 var(--mono);font-variant-ligatures:none;letter-spacing:0;white-space:pre;height:45px;padding:0 28px 0 0;display:flex;align-items:center}
 .field>div {overflow:hidden}
 .field input {cursor:text;position:absolute;inset:0;max-width:100%;border:0;background:transparent;color:transparent;border-radius:3px;appearance:none}
 .field input:focus,.field input[aria-invalid=true] {color:var(--ink);background:var(--paper)}
@@ -65,26 +65,30 @@ h1 em {color:var(--accent);white-space:nowrap}
 .field svg {position:absolute;right:1px;top:calc(50% - 9px);width:18px;height:18px;pointer-events:none;color:var(--muted)}
 .field mark {color:var(--ink);background:var(--gold);border-radius:3px;box-shadow:0 0 0 1px var(--gold)}
 #edit-b mark {background:var(--pale);box-shadow:0 0 0 1px var(--pale)}
-.error:not(:empty) {flex-basis:100%;font-size:15px;color:#962f18}
+.error:not(:empty) {position:absolute;left:0;bottom:0;line-height:1.1;font-size:13px;color:#962f18;background:var(--paper);pointer-events:none}
 .error:empty {display:none}
-.decisions {flex-wrap:wrap;gap:clamp(22px,3vw,50px);padding-top:20px;font-size:clamp(17px,1.5vw,22px)}
-.decisions>span {gap:10px;color:var(--muted)}
+.decisions {gap:clamp(13px,2vw,36px);padding-top:20px;font-size:clamp(15px,1.35vw,20px);min-height:52px}
+.decisions>span {gap:7px;color:var(--muted);white-space:nowrap}
 body:not(.typed) .decisions>span:first-child,.typed .decisions>span:last-child {font-weight:bold;color:var(--ink)}
-.decisions i {display:inline-block;width:24px;border-bottom:2px solid;position:relative}
-.decisions i::after {content:"";width:8px;height:8px;position:absolute;right:0;top:-3px;transform:rotate(-45deg);border:solid;border-width:0 2px 2px 0}
-#gap {font:700 .85em var(--mono);color:var(--ink)}
+.decisions i {position:relative;display:inline-block;width:15px;height:15px;color:#bd391f}
+.decisions i::before,.decisions i::after {content:"";position:absolute;inset:6px 0 auto;border-top:2px solid;transform:rotate(45deg)}
+.decisions i::after {transform:rotate(-45deg)}
+.agree .decisions i::before {inset:2px 0 auto;height:8px;border:solid #1d6d40;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.agree .decisions i::after {display:none}
+#gap {font:700 max(13px,.85em) var(--mono);color:var(--ink);white-space:normal;overflow-wrap:anywhere}
+.uncertain {--accent:#895009;--pale:#ffe098}
 .invalid .decisions {visibility:hidden}
 .art {width:100%;justify-self:end;position:relative}
 #scene {display:block;width:100%;height:auto;max-height:44svh;overflow:visible}
 #head,#ink,#pupils,#letters,#press {transform-box:fill-box;transform-origin:center}
 #head {transform-origin:50% 85%}
+#press {transform-origin:100% 79%}
 #glass {transform-box:fill-box;transform-origin:90% 90%}
 #letters {font:bold 85px var(--mono)}
 #ink {stroke:var(--accent)}
 #verdict {font:bold 44px var(--mono);fill:var(--accent);letter-spacing:1px}
-.invalid #verdict {font-size:36px}
-#closed,#press,.saved #eyes {opacity:0}
-.saved #closed {opacity:1}
+#closed,#press,.lost #eyes {opacity:0}
+.lost #closed {opacity:1}
 .actions {grid-column:1/-1;border-block:2px solid;padding:clamp(12px,2vh,25px) 12px}
 #switch {gap:17px;text-align:left;min-height:54px}
 #switch b {display:block;font-size:clamp(19px,1.7vw,24px);letter-spacing:-.02em}
@@ -102,7 +106,8 @@ h2 {font-size:clamp(30px,3vw,44px);margin-bottom:24px}
 .story p {font-size:17px;margin-top:14px;overflow-wrap:anywhere}
 #why {font:italic 24px/1.25 var(--serif);color:var(--blue)}
 .patch {align-self:start;min-width:0;background:#fffcf5;border:1.5px solid;box-shadow:4px 4px;border-radius:6px}
-.patch>div {border-bottom:1px solid;padding:10px 14px;gap:12px;flex-wrap:wrap}
+.repro-note {font-size:14px;padding:12px 14px 0;color:var(--muted)}
+.patch>div {border-bottom:1px solid;padding:10px 14px;gap:8px;flex-wrap:wrap}
 .patch>div a {margin-right:auto}
 .patch button,.patch a,footer a {min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:bold}
 .patch button {padding:0 12px;border:1.5px solid;border-radius:5px}
@@ -112,7 +117,7 @@ h2 {font-size:clamp(30px,3vw,44px);margin-bottom:24px}
 code,pre {font-family:var(--mono)}
 #manual {display:block;width:calc(100% - 28px);height:14em;margin:14px;font:14px/1.5 var(--mono)}
 #manual:not([hidden])+pre {display:none}
-pre {padding:17px 18px;font-size:clamp(13px,1.1vw,16px);line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+pre {overflow:auto;padding:17px 18px;font-size:clamp(13px,1.1vw,16px);line-height:1.65;white-space:pre-wrap;word-break:normal;overflow-wrap:normal}
 pre mark {background:#d2f2bf;color:#1e522d;box-decoration-break:clone;font-weight:bold}
 pre mark:before {content:"+";position:absolute}
 footer {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 4vw;border-top:1px solid;margin-top:40px;padding-top:10px}
@@ -134,15 +139,15 @@ footer small {grid-column:1/-1;margin-top:20px}
   .presets button {padding-inline:10px}
   .patch>div {gap:6px}
   .patch button {font-size:14px;padding:0 8px}
-  .patch>div a {font-size:14px}
+  .patch>div a {font-size:14px;width:100%}
 }
 @media (max-width:760px) and (min-height:501px), (max-width:539px) {
   main {width:92%;max-width:480px}
   #poster {padding:7px 0 12px}
-  header {font-size:16px;line-height:1.25;padding:0 0 6px;gap:8px}
+  header {min-height:52px;font-size:16px;line-height:1.25;padding:0 0 6px;gap:8px}
   header span {display:block}
   .intro {padding:14px 0 0}
-  h1 {font-size:clamp(33px,9.6vw,44px);margin-bottom:9px;line-height:1.04}
+  h1 {font-size:clamp(33px,9.6vw,44px);margin:6px 0;line-height:1.04;min-height:2.08em;display:grid;align-content:center}
   .intro p {font-size:16px}
   .intro .note {font-size:13px;line-height:1.4;margin-top:5px}
   .work {display:flex;flex-direction:column;gap:8px;padding:8px 0 0;width:100%}
@@ -151,12 +156,13 @@ footer small {grid-column:1/-1;margin-top:20px}
   .inputs {width:100%}
   .presets {font-size:13px;gap:3px;margin-bottom:2px}
   .presets>span {font-size:14px}
-  .presets button {padding:0 9px;font-size:13px}
+  .presets button {padding:0 7px;font-size:13px}
   .edit {min-height:48px;padding:3px 0;gap:7px}
   .edit label {width:24px;font-size:15px}
-  .field>div,.field input {font-size:clamp(11px,calc((100cqw - 20px)/var(--chars,25)/.602),23px);padding-right:19px}
+  .field>div,.field input {font-size:clamp(13px,calc((100cqw - 20px)/var(--chars,25)/.602),23px);padding-right:19px}
   .field svg {width:15px;height:15px}
-  .decisions {padding-top:9px;justify-content:space-around;font-size:16px;gap:8px;flex-wrap:wrap}
+  .decisions {min-height:36px;padding-top:7px;justify-content:space-between;font-size:14px;gap:5px}
+  .decisions>span {gap:4px}
   .actions {width:100%;padding:9px 2px}
   #switch {gap:10px}
   #switch b {font-size:18px}
@@ -170,38 +176,41 @@ footer small {grid-column:1/-1;margin-top:20px}
   .patch {margin-top:20px}
   footer {display:block;padding-top:4px}
   footer small {display:block}
-  .patch>div {padding:6px}
+  .patch>div {padding:6px;justify-content:space-between}
+  .patch button {font-size:13px;padding:0 6px}
   pre {font-size:13px;padding:12px}
 }
 @media (max-width:380px) {
-  .presets button {font-size:12px;padding-inline:6px}
+  .presets button {font-size:13px;padding-inline:5px}
+  .presets>div {gap:3px}
+  .decisions {font-size:13px}
   .presets>span {font-size:13px}
   header {font-size:14px}
   #switch {gap:7px}
-  #switch small {font-size:11px}
+  #switch small {font-size:13px}
   #switch b {font-size:16px}
   h1 {font-size:31px}
   .actions>a {font-size:15px}
   .intro p {font-size:15px}
-  .intro .note {font-size:12px}
+  .intro .note {font-size:13px}
   .patch>div a {width:100%}
 }
 @media (max-height:695px) and (max-width:539px) {
-  #poster {padding:4px 0}
-  header {padding-bottom:3px}
-  .intro {padding-top:8px}
+  #poster {padding:0 0 4px}
+  header {padding-bottom:2px;min-height:48px}
+  .intro {padding-top:5px}
   .intro .note {margin-top:1px}
-  h1 {font-size:clamp(25px,8vw,32px);margin-bottom:4px}
+  h1 {font-size:clamp(25px,8vw,32px);margin:2px 0}
   .work {padding-top:4px;gap:3px}
-  #scene {height:clamp(84px,calc(100svh - 465px),154px)}
+  #scene {height:clamp(126px,calc(100svh - 465px),154px)}
   .edit {padding:0;min-height:44px}
-  .decisions {padding-top:4px}
+  .decisions {padding-top:4px;min-height:28px}
   .actions {padding:4px 0}
   #switch {min-height:44px}
 }
 @media (max-height:730px) and (min-width:761px) {
   #poster {padding:8px 0}
-  header {padding-bottom:5px}
+  header {min-height:51px;padding-bottom:5px}
   h1 {margin-bottom:8px}
   .intro {padding-top:12px}
   .work {padding:2px 0 8px;row-gap:10px}
@@ -211,23 +220,27 @@ footer small {grid-column:1/-1;margin-top:20px}
 }
 @media (max-height:500px) and (min-width:540px) {
   #poster {padding:0 0 4px}
-  header {font-size:15px;padding:0}
+  header {min-height:46px;font-size:15px;padding:0}
   #motion {border:0}
   .intro {padding:5px 0 0}
   h1 {font-size:clamp(24px,7.6vh,36px);margin-bottom:2px}
-  .intro p,.intro .note {display:inline;font-size:12px;margin:0}
+  .intro p,.intro .note {display:inline;font-size:13px;margin:0}
   .work {grid-template-columns:55% 45%;padding:3px 0;row-gap:3px}
   .presets {margin:0;gap:2px;flex-wrap:nowrap}
   .presets>span {font-size:13px}
-  .presets button {font-size:12px;min-height:33px;padding:0 7px}
+  .presets button {font-size:13px;min-height:33px;padding:0 7px}
   .edit {padding:0;min-height:34px}
   .field input,.field>div {height:33px}
   .edit label {width:23px;font-size:15px}
-  .decisions {padding-top:3px;font-size:14px;gap:10px}
-  #scene {height:clamp(120px,calc(100svh - 211px),205px)}
+  .decisions {min-height:25px;padding-top:3px;font-size:13px;gap:5px;justify-content:space-between}
+  .decisions>span {gap:3px}
+  .presets button {padding-inline:5px}
+  .intro h1 {margin:0}
+  .field:has(input[aria-invalid=true]) {transform:translateY(-6px)}
+  #scene {height:clamp(126px,calc(100svh - 211px),205px)}
   #switch {min-height:44px}
   #switch b {font-size:16px}
-  #switch small {font-size:12px}
+  #switch small {font-size:13px}
   .actions {padding-block:3px}
 }
 @media (prefers-reduced-motion:reduce) {
@@ -239,12 +252,38 @@ footer small {grid-column:1/-1;margin-top:20px}
   #poster {padding:0}
   .intro {padding:0}
   h1 {font-size:23px;margin:0}
-  .intro p,.intro .note {font-size:11px}
-  .presets>span {font-size:12px}
-  .presets button {font-size:11px;padding-inline:6px}
+  .intro p,.intro .note {font-size:13px}
+  .presets>span {font-size:13px}
+  .presets button {font-size:13px;padding-inline:6px}
   .field>div,.field input {padding-right:17px}
   .field svg {width:14px}
   .actions {padding-block:0}
   .actions #switch {gap:10px}
   .toggle {transform:scale(.78)}
+}
+
+@media (max-width:375px), (max-height:500px) and (max-width:640px) {
+  .presets button {padding-inline:4px}
+  .presets>div {gap:3px}
+  .presets>span {font-size:13px;white-space:normal;line-height:1.05;max-width:60px}
+  .field>div {display:block;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.15;align-content:center}
+  .field input {padding-right:15px}
+  .edit {gap:6px}
+  .patch button {padding:0 5px}
+  .decisions {font-size:13px}
+  .decisions>span {gap:3px}
+  .decisions>span:last-child {min-width:0}
+  #asTime {white-space:normal}
+  #gap {max-width:82px}
+}
+@media (max-height:359px) and (min-width:540px) {
+  .intro {line-height:1.1}
+  .presets button {min-height:31px}
+  .edit {min-height:33px}
+}
+@media (max-width:760px) and (min-height:501px), (max-width:539px) {
+  .edit:has(input[aria-invalid=true]) .field {transform:translateY(-5px)}
+  .field input:focus {outline-offset:0}
+  .field input[aria-invalid=true] {height:28px;top:calc(50% - 14px)}
+  .patch {width:100%}
 }

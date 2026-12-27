@@ -3,14 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>4 hours of New York edits · A note on turbopuffer’s quickstart</title>
-  <meta name="description" content="Two timestamps, one walrus. See why a newer edit can lose a text comparison and how to declare updated_at as datetime.">
+  <title>New York’s missing edits · A note on turbopuffer’s quickstart</title>
+  <meta name="description" content="One walrus, two edits. Try your timestamps and see which edit a conditional write would keep.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="4 hours of New York edits · A note on turbopuffer’s quickstart">
-  <meta property="og:description" content="Two timestamps, one walrus. See why a newer edit can lose a text comparison and how to declare updated_at as datetime.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:title" content="New York’s missing edits · A note on turbopuffer’s quickstart">
+  <meta property="og:description" content="One walrus, two edits. Try your timestamps and see which edit a conditional write would keep.">
+  <link rel="canonical" href="https://last-write-wins-demo.vercel.app/">
+  <meta property="og:url" content="https://last-write-wins-demo.vercel.app/">
+  <meta property="og:image" content="https://last-write-wins-demo.vercel.app/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A walrus magnifies the different hours in two timestamps. Text order skips the newer edit.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="New York’s missing edits · A note on turbopuffer’s quickstart">
+  <meta name="twitter:description" content="One walrus, two edits. Try your timestamps and see which edit a conditional write would keep.">
+  <meta name="twitter:image" content="https://last-write-wins-demo.vercel.app/preview.png">
+  <meta name="twitter:image:alt" content="A walrus magnifies the different hours in two timestamps. Text order skips the newer edit.">
   <meta name="theme-color" content="#fff9ea">
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./screen.mjs"></script>
 </head>
@@ -22,15 +32,15 @@
       <button id="motion" hidden type="button" aria-label="Pause"></button>
     </header>
     <div class="intro">
-      <h1 id="title"><span id="lead">New York’s edits lose for</span> <em id="outcome">4 hours.</em></h1>
-      <p>The quickstart should keep newer edits.</p>
-      <p class="note"><a href="https://turbopuffer.com/docs/schema#param-type" target="_blank" rel="noopener noreferrer">Docs imply updated_at defaults to string.</a> I haven’t run this live.</p>
+      <p>The quickstart keeps an edit only if updated_at is newer.</p>
+      <h1 id="title"><span id="lead">4 hours of edits</span> <em id="outcome">skipped.</em></h1>
+      <p class="note"><a href="https://turbopuffer.com/docs/schema#attributes" target="_blank" rel="noopener noreferrer">Docs imply string.</a> Untested live.</p>
     </div>
     <div class="work">
       <div class="inputs">
         <div class="presets">
           <span>Example edits</span>
-          <div role="group" aria-label="Example edits"><button disabled type="button" aria-pressed="true">New York</button><button disabled type="button" aria-pressed="false">Fractions</button><button disabled type="button" aria-pressed="false">Older</button></div>
+          <div role="group" aria-label="Example edits"><button disabled type="button" aria-pressed="true">NY laptop</button><button disabled type="button" aria-pressed="false">Go</button><button disabled type="button" aria-pressed="false">NY November</button></div>
         </div>
         <div id="edit-a" class="edit">
     <label for="a">A</label>
@@ -51,8 +61,8 @@
     <span class="error" id="error-b"></span>
   </div>
         <div class="decisions">
-          <span>Text <span class="sr">keeps</span><i></i><b id="asText">A</b></span>
-          <span>Time <span class="sr">keeps</span><i></i><b id="asTime">B</b> <strong id="gap">+1s</strong></span>
+          <span>As text <b id="asText">A kept</b><i id="match" role="img" aria-label="Conflicts with time order"></i></span>
+          <span>As time <b id="asTime">B kept</b> <strong id="gap">+1s</strong></span>
         </div>
       </div>
       <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 422" aria-hidden="true" id="scene" stroke="#24221f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
@@ -63,8 +73,10 @@
     <path fill="#673426" d="M116 236Q183 299 275 210L258 259Q199 322 127 274Z"/>
     <path fill="#d98b5b" d="M60 388Q45 318 135 291L151 286Q196 310 293 264Q281 286 259 306Q321 320 329 388"/>
     <path d="M174 309q47 10 85-3M268 263q66-32 59-99M333 218q13-19 12-35M371 284q18 9 19 19M76 368q13-35 45-38" fill="none" stroke-width="3"/>
+    <g id="rest">
     <path d="M373 298Q365 326 317 342Q265 357 278 381Q304 398 371 383Q420 367 414 331" fill="#b96b40"/>
     <path d="M364 362q-41 4-58 18m75-13q-19 10-30 10" fill="none" stroke-width="3"/>
+    </g>
     <g id="head">
     <!-- Cap -->
     <path fill="#3456c2" d="M96 95C104 65 132 34 211 21Q279 1 336 43Q363 62 359 108L335 127Q242 76 96 95Z"/>
@@ -83,8 +95,8 @@
     <path d="M110 136h1m97 4h1" stroke="white" stroke-width="5"/>
     </g>
     </g>
-    <path id="closed" d="M97 130q18 15 42-2m62 8q18 19 48-1" stroke-width="6" fill="none"/>
-    <path d="M98 110q21-14 36-4M203 101q34-10 55 11" fill="none" stroke-width="7"/>
+    <path id="closed" d="M100 126l24 8-24 7m140-12-26 9 26 7" stroke-width="6" fill="none"/>
+    <path id="brows" d="M98 110q21-14 36-4M203 101q34-10 55 11" fill="none" stroke-width="7"/>
     <ellipse cx="287" cy="172" rx="24" ry="12" fill="#f08b66" stroke="none"/>
     <path d="M281 164l-5 9m16-7-6 10m15-8-4 8" stroke-width="2.6"/>
     <!-- Tusks -->
@@ -119,7 +131,7 @@
     </g>
   </g>
   <!-- One flipper holds the lens. The other brings down the stamp. -->
-  <path d="M316 305Q281 288 242 284C201 282 203 256 241 250Q215 243 203 226Q193 205 224 206Q269 208 295 228L318 244" fill="#b96b40"/>
+  <path d="M365 362Q308 356 286 310Q279 291 242 284C201 282 203 256 241 250Q215 243 203 226Q193 205 224 206Q290 211 310 246Q317 262 329 273" fill="#b96b40"/>
   <path d="M241 250q29 7 49 18m-62-47 36 15" fill="none" stroke-width="3"/>
   <g transform="translate(8 312) rotate(-7 135 38)">
     <g id="ink">
@@ -130,8 +142,8 @@
   </g>
   <g id="press">
     <path d="M113 337V299Q59 217 143 213Q226 218 172 299V337" fill="#354fb1"/>
-    <path d="M180 239Q233 221 321 276L370 323Q327 354 240 298Q171 292 139 268Q95 237 180 239Z" fill="#be7247"/>
-    <path d="M170 254q48 8 78 24" fill="none"/>
+    <path d="M578 357Q551 372 495 357Q345 265 234 241Q129 210 122 250Q126 276 210 294Q316 304 456 398Q523 426 578 390" fill="#be7247"/>
+    <path d="M165 250Q223 259 256 280" fill="none"/>
     <path fill="#edb747" d="M14 324H276V380H14Z"/>
     <path fill="#47372a" d="M21 362H270V383H21Z"/>
   </g>
@@ -139,29 +151,32 @@
 </div>
       <div class="actions">
         <button id="switch" role="switch" type="button" aria-checked="false" disabled>
-          <span class="toggle"></span><span><b>Declare datetime</b><small>On the first write with updated_at</small></span>
+          <span class="toggle"></span><span><b>Declare datetime</b><small>First write with updated_at</small></span>
         </button>
         <a href="#fix">Fix <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15M3 10l7 7 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
       </div>
     </div>
-    <div class="sr" id="status" role="status">B arrives second. Text keeps A. Time keeps B. B is 1 s newer. B SKIPPED.</div>
+    <div class="sr" id="status" role="status">B arrives second. As text, A kept. As time, B kept. B SKIPPED.</div>
   </section>
   <section id="fix" aria-labelledby="fixTitle" tabindex="-1">
     <div class="story">
       <h2 id="fixTitle">One line for the quickstart</h2>
       <p id="why">As text, “5” comes before “9”. B is 1 s newer than A.</p>
-      <p id="window">On 2024-04-16, New York was 4 hours behind UTC. With A fixed, every whole-second edit from 05:27:33-04:00 through 09:27:32-04:00 loses as text. 09:27:33-04:00 wins.</p>
-      <p id="java" hidden>In Java, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Instant.html#toString()" target="_blank" rel="noopener noreferrer">Instant.toString()</a> can produce both endings <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/format/DateTimeFormatter.html#ISO_INSTANT" target="_blank" rel="noopener noreferrer">with or without fractional seconds.</a></p>
-      <p>Text order works with a fixed offset, format and fractional precision.</p>
-      <p>Add the highlighted line the first time you send updated_at. Check <a href="https://turbopuffer.com/docs/write#responsefield-rows_affected" target="_blank" rel="noopener noreferrer"><code>rows_affected</code></a>. A retry with the same timestamp changes nothing by design.</p>
+      <p id="window">On 2024-04-16, a New York laptop writes local time, 4 hours behind UTC. With A fixed, text order skips every whole-second edit from 05:27:33-04:00 through 09:27:32-04:00. 09:27:33-04:00 wins.</p>
+      <p id="go" hidden><a href="https://pkg.go.dev/time#RFC3339Nano" target="_blank" rel="noopener noreferrer">Go’s RFC3339Nano</a> drops trailing zeros. Its docs warn that timestamps “may not sort correctly once formatted”.</p>
+      <p>Text order works if every writer uses the same format, offset and number of fractional digits.</p>
+      <p>Add the highlighted line the first time you send updated_at. Check <a href="https://turbopuffer.com/docs/write#responsefield-rows_affected" target="_blank" rel="noopener noreferrer"><code>rows_affected</code></a>. An identical retry changes nothing by design.</p>
+      <p><a href="https://turbopuffer.com/docs/schema#change-the-schema" target="_blank" rel="noopener noreferrer">An existing attribute’s type can’t change in place.</a> Use a new datetime attribute, or export and rewrite the data in a new namespace.</p>
     </div>
     <div class="patch">
       <div><a href="https://turbopuffer.com/docs/quickstart#conditional-writes" target="_blank" rel="noopener noreferrer">Conditional write</a>
+        <button type="button" id="copyRepro" hidden>Copy repro</button>
         <button type="button" id="copyDiff" hidden>Copy diff</button>
         <button type="button" id="copy" hidden>Copy JSON</button>
       </div>
+      <p class="repro-note">Copy repro uses your two timestamps. The counts are expected, never run live.</p>
       <span id="feedback" role="status"></span>
-      <textarea id="manual" readonly hidden aria-label="Copy the selected text manually."></textarea>
+      <textarea wrap="off" id="manual" readonly hidden aria-label="Copy the selected text manually."></textarea>
       <pre tabindex="0"><code id="payload">{
 <mark>  "schema": {"updated_at": "datetime"},</mark>
   "upsert_rows": [
@@ -177,7 +192,7 @@
   "distance_metric": "cosine_distance"
 }</code></pre>
     </div>
-    <footer><div><a href="https://turbopuffer.com/docs/schema#param-type" target="_blank" rel="noopener noreferrer">Schema</a><q>turbopuffer infers the string, int, and bool types</q></div><div><a href="https://turbopuffer.com/docs/filtering#param-Lt" target="_blank" rel="noopener noreferrer">Less than</a><q>For strings, lexicographic less-than. For datetimes, numeric less-than on millisecond representation.</q></div><div><a href="https://turbopuffer.com/docs/schema#change-the-schema" target="_blank" rel="noopener noreferrer">Changing types</a><q>You can't change other index settings or attribute types, or delete attributes, in place.</q></div>
+    <footer><div><a href="https://turbopuffer.com/docs/schema#attributes" target="_blank" rel="noopener noreferrer">Schema</a><q>Set types that it can't infer, such as uuid or datetime, in the schema.</q></div><div><a href="https://turbopuffer.com/docs/filtering#param-Lt" target="_blank" rel="noopener noreferrer">Less than</a><q>For strings, lexicographic less-than. For datetimes, numeric less-than on millisecond representation.</q></div><div><a href="https://turbopuffer.com/docs/write#responsefield-rows_affected" target="_blank" rel="noopener noreferrer">Write response</a><q>The total number of rows affected by the write request</q></div>
     <small>Unsolicited example. No database calls. Your edits stay in this tab.</small></footer>
   </section>
 </main>

@@ -3,7 +3,8 @@ const assert = require('node:assert/strict')
 const pw = require('playwright')
 const path = require('node:path')
 const base = 'http://127.0.0.1:5318/'
-const dest = process.argv[2]
+const dest = process.argv.slice(2).find(arg=>arg!=='--review')
+const review = process.argv.includes('--review')
 const issues = []
 const sizes = [[1440,900],[390,844],[1366,650],[1536,730],[320,568],[375,667],[760,900],
                [761,900],[844,390],[667,375],[568,320],[1024,768],[1280,720]]
@@ -32,6 +33,7 @@ async function layout(p,width,height) {
     }
   })
   const label=width+'x'+height+': '+JSON.stringify(metrics)
+  console.log(width,height, 'words',metrics.words,'switch',metrics.bottom)
   assert.ok(metrics.words<=60 && metrics.bottom<=height && metrics.width<=width &&
     metrics.clip.every(c=>c<=1) && metrics.taps.every(h=>h>=44) && !metrics.overlap,label)
   return metrics.words
@@ -47,8 +49,8 @@ async function inspect(browser,name,width,height) {
   const btn=page.locator('#switch'), b=page.locator('#b'), a=page.locator('#a')
   const preset=i=>page.locator('.presets button').nth(i)
   const check=async (text,time,gap,typed)=>{
-    assert.equal(await page.locator('#asText').textContent(),text)
-    assert.equal(await page.locator('#asTime').textContent(),time)
+    assert.equal(await page.locator('#asText').textContent(),text+' kept')
+    assert.equal(await page.locator('#asTime').textContent(),time+' kept')
     assert.equal(await page.locator('#gap').textContent(),gap)
     assert.equal(await btn.getAttribute('aria-checked'),String(typed))
     assert.equal(await page.locator('#verdict').textContent(),(typed?time:text)==='B'?'B SAVED':'B SKIPPED')
@@ -62,29 +64,64 @@ async function inspect(browser,name,width,height) {
   await check('A','B','+1s',false)
   const words=await layout(page,width,height)
   await shot('initial')
+  if(dest){
+    await page.screenshot({path:path.join(dest,width+'.png')})
+    await page.screenshot({path:path.join(dest,width+'-full.png'),fullPage:true})
+  }
+  assert.deepEqual(await page.locator('.presets button').allTextContents(),['NY laptop','Go','NY November'])
+  assert.match(await page.locator('#window').textContent(),/09:27:33-04:00/)
+  assert.match(await page.locator('#match').getAttribute('aria-label'),/Conflicts/)
+  assert.equal(await page.locator('#closed').evaluate(el=>getComputedStyle(el).opacity),'1')
+  const baseY=await btn.evaluate(el=>el.getBoundingClientRect().y)
+  await b.fill('2024-04-16t09:27:32z')
+  assert.match(await page.locator('#error-b').textContent(),/uppercase/)
+  const invalidY=await btn.evaluate(el=>el.getBoundingClientRect().y)
+  assert.ok(Math.abs(invalidY-baseY)<1,'layout moved '+baseY+' to '+invalidY)
+  await click(preset(0))
   await click(btn)
   await check('A','B','+1s',true)
   await shot('declared')
   await click(preset(1))
-  assert.ok(await page.locator('#java').isVisible())
-  await check('A','B','+500ms',true)
-  assert.equal(await a.inputValue(),'2024-04-16T09:27:32Z')
+  assert.ok(await page.locator('#go').isVisible())
+  await check('A','B','+10ms',true)
+  assert.equal(await a.inputValue(),'2024-04-16T09:27:32.5Z')
   await click(btn)
-  await check('A','B','+500ms',false)
+  await check('A','B','+10ms',false)
   await shot('fraction')
   await click(preset(2))
-  await check('B','A','−1652s',false)
+  await check('A','B','+1s',false)
+  assert.match(await page.locator('#title').textContent(),/5 hours/)
+  assert.match(await page.locator('#window').textContent(),/09:27:33-05:00/)
+  await shot('november')
+  await click(preset(0))
+  await b.fill('2024-04-16T10:00:00+01:00')
+  await b.press('Enter')
+  await check('B','A','−27min 32s',false)
+  assert.equal(await page.locator('#closed').evaluate(el=>getComputedStyle(el).opacity),'0')
+  assert.match(await page.locator('#title').textContent(),/27 min 32 s/)
   await shot('older')
   await click(btn)
-  await check('B','A','−1652s',true)
+  await check('B','A','−27min 32s',true)
   await b.fill('2024-04-16T09:27:32')
   assert.equal(await btn.isDisabled(),true)
   assert.match(await page.locator('#error-b').textContent(),/offset/)
   await shot('bad')
   await a.fill('2023-02-29T00:00:00Z')
-  assert.match(await page.locator('#error-a').textContent(),/calendar/)
-  await b.fill('2024-01-01T00:00:00.1234Z')
-  assert.match(await page.locator('#error-b').textContent(),/millisecond/)
+  assert.equal(await page.locator('#error-a').textContent(),'That date doesn’t exist.')
+  await a.fill(' 2024-04-16T09:27:32Z ')
+  await b.fill(' 2024-04-16T09:27:32.123456+00:00 ')
+  await b.press('Enter')
+  await check('A','B','+123.456ms',true)
+  await shot('python')
+  await a.fill('2024-04-16T09:27:32.123456001+00:00')
+  await a.press('Enter')
+  assert.equal(await page.locator('#asText').textContent(),'A kept')
+  assert.match(await page.locator('#asTime').textContent(),/same ms/)
+  assert.equal(await page.locator('#verdict').textContent(),'UNCLEAR')
+  await shot('precision')
+  await click(btn)
+  assert.equal(await page.locator('#verdict').textContent(),'B SKIPPED')
+  await click(btn)
   await a.fill('2024-05-01T10:00:00.120+05:45')
   await b.fill('2024-05-01T04:15:00.12Z')
   await b.press('Enter')
@@ -111,6 +148,13 @@ async function inspect(browser,name,width,height) {
     await page.locator('#copyDiff').click()
     await page.waitForFunction(async()=> (await navigator.clipboard.readText()).includes('+  "schema"'))
   }
+  await page.locator('#copyRepro').click()
+  if(name==='chromium'){
+    const repro=await page.evaluate(()=>navigator.clipboard.readText())
+    assert.equal(repro.match(/POST \/v2\/namespaces/g).length,4)
+    assert.match(repro,/Not run live/)
+    assert.deepEqual([...repro.matchAll(/rows_affected = (\d)/g)].map(m=>m[1]),['1','0','1','1'])
+  }
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true}))
   for (const id of ['copyDiff','copy']) {
     await page.locator('#'+id).click()
@@ -118,6 +162,9 @@ async function inspect(browser,name,width,height) {
     const selected=await page.locator('#manual').evaluate(e=>e.value.slice(e.selectionStart,e.selectionEnd))
     assert.equal(selected,expected)
   }
+  await page.locator('#copyRepro').click()
+  assert.match(await page.locator('#manual').inputValue(),/expected rows_affected/)
+  if(dest) await page.screenshot({path:path.join(dest,width+'-copy.png')})
   await page.goBack()
   await page.reload()
   await check('A','B','+1s',false)
@@ -182,12 +229,53 @@ async function keyboard(browser,name) {
   await noscript.close()
   console.log(name,'keyboard, replay, breakpoints and no scripts OK')
 }
+async function checkChanges(browser) {
+  const p=await browser.newPage({viewport:{width:1440,height:900}})
+  track(p)
+  await p.goto(base)
+  await p.evaluate(()=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=1180}))
+  if(dest) await p.screenshot({path:path.join(dest,'stamp.png')})
+  assert.equal(await p.locator('#rest').evaluate(e=>getComputedStyle(e).opacity),'0')
+  assert.equal(await p.locator('#press').evaluate(e=>getComputedStyle(e).opacity),'1')
+  await p.emulateMedia({reducedMotion:'reduce'})
+  await p.waitForSelector('#motion',{state:'hidden'})
+  await p.setViewportSize({width:1200,height:630})
+  if(dest && review) await p.screenshot({path:path.join(__dirname,'preview.png')})
+  for (const [width,height] of [[320,568],[568,320],[1366,650],[1536,730],[844,390],[768,800]]) {
+    await p.setViewportSize({width,height})
+    const small=await p.evaluate(()=>[...document.querySelectorAll('body *:not(svg *)')]
+      .filter(el=>el.getClientRects().length && el.textContent.trim() && parseFloat(getComputedStyle(el).fontSize)<13)
+      .map(e=>e.tagName+'.'+e.className))
+    assert.deepEqual(small,[])
+    await layout(p,width,height)
+    const stampSize=await p.locator('#verdict').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)*e.getScreenCTM().a)
+    assert.ok(stampSize>=13,width+' stamp '+stampSize)
+    if(dest) await p.screenshot({path:path.join(dest,width+'.png')})
+    if(width===320 || width===568){
+      const y=()=>p.locator('#switch').evaluate(e=>e.getBoundingClientRect().y)
+      const initial=await y()
+      await p.locator('#b').fill('2024-04-16t09:27:32z')
+      assert.ok(Math.abs((await y())-initial)<1,'error shift on '+width)
+      await p.locator('#a').fill('2024-04-16T09:27:32.123456001+00:00')
+      await p.locator('#b').fill('2024-04-16T09:27:32.123456+00:00')
+      await p.locator('#b').press('Enter')
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+        document.querySelector('#asTime').getBoundingClientRect().right<=innerWidth &&
+        [...document.querySelectorAll('.field>div')].every(e=>e.scrollHeight<=e.clientHeight+1)))
+      if(dest) await p.screenshot({path:path.join(dest,width+'-precision.png')})
+      await p.locator('.presets button').first().click()
+      await p.evaluate(()=>window.scrollTo(0,0))
+    }
+  }
+  await p.close()
+}
 ;(async()=>{
-  for(const name of ['chromium','firefox','webkit']){
+  for(const name of (review ? ['chromium'] : ['chromium','firefox','webkit'])){
     const browser=await pw[name].launch({headless:true})
     try {
       for(const [width,height] of sizes.slice(0,2)) await inspect(browser,name,width,height)
-      await keyboard(browser,name)
+      if (name==='chromium') await checkChanges(browser)
+      if (!review) await keyboard(browser,name)
     } finally {await browser.close()}
   }
   assert.deepEqual(issues,[])

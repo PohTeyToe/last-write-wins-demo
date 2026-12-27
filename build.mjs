@@ -1,6 +1,6 @@
 // Generate the first example at build time too. No network or framework required.
 import fs from 'node:fs'
-import {copy as c, samples, links} from './copy.mjs'
+import {copy as c, samples, links, canonical} from './copy.mjs'
 import {compare} from './compare.mjs'
 
 const {a,b} = samples[0]
@@ -33,9 +33,19 @@ const html = `<!doctype html>
   <meta property="og:type" content="website">
   <meta property="og:title" content="${c.title}">
   <meta property="og:description" content="${c.description}">
-  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="${canonical}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${canonical}preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${c.preview}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${c.title}">
+  <meta name="twitter:description" content="${c.description}">
+  <meta name="twitter:image" content="${canonical}preview.png">
+  <meta name="twitter:image:alt" content="${c.preview}">
   <meta name="theme-color" content="#fff9ea">
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./screen.mjs"></script>
 </head>
@@ -47,8 +57,8 @@ const html = `<!doctype html>
       <button id="motion" hidden type="button" aria-label="${c.motion.pause}"></button>
     </header>
     <div class="intro">
-      <h1 id="title"><span id="lead">${lead}</span> <em id="outcome">${result}</em></h1>
       <p>${c.premise}</p>
+      <h1 id="title"><span id="lead">${lead}</span> <em id="outcome">${result}</em></h1>
       <p class="note">${link('types',c.inference)} ${c.caveat}</p>
     </div>
     <div class="work">
@@ -60,8 +70,8 @@ const html = `<!doctype html>
         ${line(a,0)}
         ${line(b,1)}
         <div class="decisions">
-          <span>${c.text} <span class="sr">${c.arrow}</span><i></i><b id="asText">${r.text?c.b:c.a}</b></span>
-          <span>${c.time} <span class="sr">${c.arrow}</span><i></i><b id="asTime">${r.time?c.b:c.a}</b> <strong id="gap">${c.gap(r.elapsed)}</strong></span>
+          <span>${c.text} <b id="asText">${c.kept(r.text)}</b><i id="match" role="img" aria-label="${c.mismatch}"></i></span>
+          <span>${c.time} <b id="asTime">${c.kept(r.time)}</b> <strong id="gap">${c.gap(r.elapsed)}</strong></span>
         </div>
       </div>
       <div class="art">${art}</div>
@@ -78,18 +88,21 @@ const html = `<!doctype html>
     <div class="story">
       <h2 id="fixTitle">${c.takeaway}</h2>
       <p id="why">${c.details(r)}</p>
-      <p id="window">${c.window}</p>
-      <p id="java" hidden>${c.java} ${link('instant',c.method)} ${c.formats} ${link('formatter',c.pattern)}</p>
+      <p id="window">${c.window(samples[0])}</p>
+      <p id="go" hidden>${link('go',c.go)} ${c.goDetail}</p>
       <p>${c.uniform}</p>
       <p>${c.when} ${c.check} ${link('affected','<code>'+c.rows+'</code>')}. ${c.skipped}</p>
+      <p>${link('change',c.migration)} ${c.alternative}</p>
     </div>
     <div class="patch">
       <div>${link('quickstart',c.sourceLink)}
+        <button type="button" id="copyRepro" hidden>${c.repro}</button>
         <button type="button" id="copyDiff" hidden>${c.diff}</button>
         <button type="button" id="copy" hidden>${c.copy}</button>
       </div>
+      <p class="repro-note">${c.reproNote}</p>
       <span id="feedback" role="status"></span>
-      <textarea id="manual" readonly hidden aria-label="${c.manual}"></textarea>
+      <textarea wrap="off" id="manual" readonly hidden aria-label="${c.manual}"></textarea>
       <pre tabindex="0"><code id="payload">${c.json.split('\n').map((l,i)=>i===1?'<mark>'+l+'</mark>':l).join('\n')}</code></pre>
     </div>
     <footer>${c.sources.map(([key,label,quote])=>`<div>${link(key,label)}<q>${quote}</q></div>`).join('')}
