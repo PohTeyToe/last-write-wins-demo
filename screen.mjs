@@ -1,96 +1,159 @@
 import { compare } from './compare.mjs'
-import { copy, example } from './copy.mjs'
+import { copy as c, samples } from './copy.mjs'
 
 const $ = id => document.getElementById(id)
-const phone = matchMedia('(max-width: 720px)')
+const dates = [$('a'), $('b')]
+const presets = [...document.querySelectorAll('.presets button')]
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-let datetime = false
-let paused = false
+const motion = $('motion')
+let typed = false
+let animations = []
+let pending
 
-document.title = copy.title
-for (const name of ['source', 'note', 'assumption', 'action', 'hint', 'independent']) {
-  $(name).textContent = copy[name]
+function motionState(state) {
+  motion.dataset.state = state
+  motion.setAttribute('aria-label', c.motion[state])
+  motion.title = c.motion[state]
 }
-$('guideText').textContent = copy.guide
-for (const [id, rule] of Object.entries(copy.rules)) {
-  const link = $(id)
-  link.href = 'https://turbopuffer.com/docs/' + rule.url
-  link.title = rule.quote
-  if (rule.label) link.textContent = rule.label
+function stop() {
+  clearTimeout(pending)
+  for (const animation of animations) animation.cancel()
+  animations = []
+  motionState('replay')
 }
-$('row').textContent = copy.row(example.row)
+function replay() {
+  stop()
+  if (reduced.matches || document.body.classList.contains('invalid')) return
+  const play = (id, frames, duration, delay) => {
+    const animation = $(id).animate(frames, {duration,delay,easing:'ease-in-out',fill:'backwards'})
+    animations.push(animation)
+    return animation
+  }
+  motionState('pause')
+  play('edit-b', [
+    {opacity:0,transform:'translateX(-70%)'},
+    {opacity:1,transform:'translateX(2%)',offset:.8},
+    {opacity:1,transform:'translateX(0)'}
+  ],420,0)
+  play('pupils',[{transform:'translate(11px,-4px)'},{transform:'translate(0,1px)'}],300,230)
+  play('head',[{transform:'rotate(0)'},{transform:'rotate(-8deg)'},{transform:'rotate(0)'}],790,320)
+  play('glass',[{transform:'rotate(-10deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],640,240)
+  play('letters',[{opacity:0,transform:'scale(.35)'},{opacity:1,transform:'scale(1)'}],410,380)
+  play('press',[
+    {opacity:0,transform:'translate(260px,-92px) rotate(18deg)'},
+    {opacity:1,transform:'translate(0,-100px) rotate(-6deg)',offset:.4},
+    {opacity:1,transform:'translate(0,7px) rotate(-6deg)',offset:.62},
+    {opacity:0,transform:'translate(158px,-80px) rotate(18deg)'}
+  ],650,790)
+  play('ink',[{opacity:0,transform:'scale(1.15)'},{opacity:1,transform:'scale(1)'}],110,1190)
+  if (document.body.classList.contains('saved')) {
+    play('eyes',[{opacity:1},{opacity:0}],170,1400)
+    play('closed',[{opacity:0},{opacity:1}],170,1400)
+  }
+  const finish = play('head', [
+    {transform:'translateY(0)'}, {transform:'translateY(13px)'}, {transform:'translateY(0)'}
+  ],420,1360)
+  finish.onfinish = () => { if (animations.includes(finish)) stop() }
+}
+motion.addEventListener('click', () => {
+  if (!animations.length) return replay()
+  const pause = motion.dataset.state === 'pause'
+  animations.forEach(a => pause ? a.pause() : a.play())
+  motionState(pause ? 'play' : 'pause')
+})
+reduced.addEventListener('change', () => {
+  stop()
+  motion.hidden = reduced.matches || document.body.classList.contains('invalid')
+})
 
-function set(element, attrs) {
-  for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value)
-}
-const move = (id, x, y, scale = 1, angle = 0) =>
-  set($(id), {transform: `translate(${x} ${y}) rotate(${angle}) scale(${scale})`})
-
-function draw(result) {
-  const small = phone.matches
-  const unit = small ? 13.95 : 26
-  const left = small ? 8 : 20
-  const focus = (result.firstDifference + .5) * unit
-  $('scene').setAttribute('viewBox', small ? '0 0 360 336' : '0 0 1160 402')
-  if (small) {
-    move('animal', 147, 0, .446)
-    move('glass', 292, 257, .56, -122)
-    move('flipper', 170, 121, .49, -15)
-    move('badge', 8, 69, .68, -4)
+function display(input, r, i) {
+  const problem = r.errors?.[i]
+  const {id,value} = input
+  const layer = $('show-' + id)
+  $('error-' + id).textContent = problem ? c.errors[problem] : ''
+  input.setAttribute('aria-invalid', String(!!problem))
+  if (r.errors || !value[r.index]) {
+    layer.textContent = value
   } else {
-    move('animal', 686, 0)
-    move('glass', 577, 208, 1, 13)
-    move('flipper', 705, 207, 1, 17)
-    move('badge', 863, 302, 1, -3)
+    const focus = document.createElement('mark')
+    focus.textContent = value[r.index]
+    layer.replaceChildren(value.slice(0,r.index),focus,value.slice(r.index+1))
   }
-  const lines = [
-    ['first', copy.firstKey, copy.first, result.left, small ? 233 : 166],
-    ['second', copy.nextKey, copy.next, result.right, small ? 298 : 279]
-  ]
-  for (const [id, key, label, value, y] of lines) {
-    move(id, left, y)
-    const el = selector => $(id).querySelector('.' + selector)
-    const letter = el('letter')
-    const caption = el('label')
-    letter.textContent = key
-    caption.textContent = label
-    set(letter, {x: small ? 9 : 14, y: small ? -33 : -61})
-    set(caption, {x: small ? 27 : 41, y: small ? -33 : -61})
-    const stamp = el('stamp')
-    stamp.textContent = value
-    set(stamp, {textLength: unit * value.length, lengthAdjust: 'spacingAndGlyphs'})
-    set(el('clear'), {x: -unit * .2, y: -unit * 1.4, width: (value.length + .4) * unit,
-      height: unit * 1.64, rx: 4})
-    set(el('hit'), {x: focus - unit * .66, y: -unit * 1.53,
-      width: unit * 1.32, height: unit * 1.94, rx: 3})
-  }
+  input.parentElement.style.setProperty('--chars', Math.max(25,Math.min(60,value.length)))
 }
 
-function render() {
-  const r = compare(example.stored, example.incoming, datetime)
-  const key = r.accepted ? copy.nextKey : copy.firstKey
-  $('switch').setAttribute('aria-checked', String(datetime))
-  document.body.classList.toggle('accepted', r.accepted)
-  $('delta').textContent = copy.newer(r.elapsed)
-  $('outcome').textContent = copy.outcome(r.accepted)
-  $('keeps').textContent = copy.keeps(key)
-  $('subject').textContent = copy.subject(r.accepted)
-  $('reason').textContent = datetime ? copy.asTime(r.elapsed) :
-    copy.asText(r.left[r.firstDifference], r.right[r.firstDifference])
-  $('status').textContent = [copy.first, copy.firstKey, r.left, copy.next, copy.nextKey, r.right,
-    copy.row(example.row), copy.keeps(key), copy.subject(r.accepted)].join(' ')
-  draw(r)
-  for (const animation of $('scene').getAnimations({subtree: true})) animation.currentTime = 0
+function render(animate = true) {
+  stop()
+  const [a,b] = dates.map(el => el.value)
+  const r = compare(a,b)
+  const preset = samples.findIndex(s => s.a === a && s.b === b)
+  const accepted = typed ? r.time : r.text
+  const invalid = !!r.errors
+  const [lead,outcome] = c.headline(r,preset,typed)
+  document.body.classList.toggle('invalid',invalid)
+  document.body.classList.toggle('saved',!!accepted)
+  document.body.classList.toggle('correct',!invalid && accepted === r.time)
+  document.body.classList.toggle('typed',typed)
+  dates.forEach((input,i)=>display(input,r,i))
+  presets.forEach((btn,i)=>btn.setAttribute('aria-pressed', String(i===preset)))
+  $('lead').textContent = lead
+  $('outcome').textContent = outcome
+  $('switch').setAttribute('aria-checked', String(typed))
+  $('switch').disabled = invalid
+  $('large-a').textContent = invalid ? '' : r.a ?? c.identical
+  $('large-b').textContent = invalid ? '' : r.b ?? c.identical
+  $('verdict').textContent = invalid ? c.invalid : c.stamp(accepted)
+  $('asText').textContent = r.text ? c.b : c.a
+  $('asTime').textContent = r.time ? c.b : c.a
+  $('gap').textContent = invalid ? '' : c.gap(r.elapsed)
+  $('why').textContent = c.details(r)
+  $('window').hidden = preset !== 0
+  $('java').hidden = preset !== 1
+  $('status').textContent = invalid ?
+    r.errors.map((error,i)=>error ? c.edit[i] + '. ' + c.errors[error] : '').join(' ') : c.readout(r,typed)
+  motion.hidden = reduced.matches || invalid
+  if (!invalid && !reduced.matches && animate) replay()
 }
 
-function toggleMotion() {
-  document.body.classList.toggle('paused', paused)
-  $('motion').querySelector('span').textContent = paused ? copy.play : copy.pause
-  $('motion').hidden = reduced.matches
+dates.forEach(input => {
+  input.readOnly = false
+  input.addEventListener('input', () => {
+    render(false)
+    if (document.activeElement !== input) pending = setTimeout(replay,600)
+  })
+  input.addEventListener('focus', () => { stop(); input.select() })
+  input.addEventListener('change', () => { pending = setTimeout(replay,150) })
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { input.blur(); replay() }
+  })
+})
+presets.forEach((button,i) => {
+  button.disabled = false
+  button.addEventListener('click', () => {
+    $('a').value = samples[i].a
+    $('b').value = samples[i].b
+    render()
+  })
+})
+$('switch').addEventListener('click', () => { typed = !typed; render() })
+
+const diff = c.json.split('\n').map((line,i)=>(i===1?'+':' ')+line).join('\n')
+for (const [id,content] of [['copy',c.json],['copyDiff',diff]]) {
+  $(id).hidden = false
+  $(id).addEventListener('click',async () => {
+    const manual = $('manual')
+    manual.hidden = true
+    $('feedback').textContent = ''
+    try {
+      await navigator.clipboard.writeText(content)
+      $('feedback').textContent = c.copied
+    } catch {
+      manual.value = content
+      manual.hidden = false
+      $('feedback').textContent = c.manual
+      manual.focus()
+      manual.select()
+    }
+  })
 }
-$('motion').addEventListener('click', () => { paused = !paused; toggleMotion() })
-$('switch').addEventListener('click', () => { datetime = !datetime; render() })
-phone.addEventListener('change', render)
-reduced.addEventListener('change', toggleMotion)
 render()
-toggleMotion()

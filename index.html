@@ -3,80 +3,183 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4 hours of New York edits · A note on turbopuffer’s quickstart</title>
+  <meta name="description" content="Two timestamps, one walrus. See why a newer edit can lose a text comparison and how to declare updated_at as datetime.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="4 hours of New York edits · A note on turbopuffer’s quickstart">
+  <meta property="og:description" content="Two timestamps, one walrus. See why a newer edit can lose a text comparison and how to declare updated_at as datetime.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#fff9ea">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./style.css">
-  <script src="./screen.mjs" type="module"></script>
-  <title></title>
+  <script type="module" src="./screen.mjs"></script>
 </head>
 <body>
 <main>
-  <header>
-    <a id="guide" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 32 32" width="31" aria-hidden="true">
-        <path d="M5 8 24 4l3 20-19 4Z" fill="var(--gold)" stroke="currentColor" stroke-width="2"/>
-        <path d="m9 12 12-2m-11 7 12-2m-11 7 7-1" stroke="currentColor" stroke-width="2" />
-      </svg>
-      <strong id="source"></strong><span id="guideText"></span>
-      <svg viewBox="0 0 16 16" width="14" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" stroke="currentColor" fill="none" stroke-width="2"/></svg>
-    </a>
-    <button id="motion" type="button"><i aria-hidden="true"></i><span></span></button>
-  </header>
-
-  <h1><span id="delta"></span> <em id="outcome"></em></h1>
-  <p class="caveat"><span id="note"></span> <span id="assumption"></span></p>
-
-  <div id="stage">
-    <svg id="scene" viewBox="0 0 1160 402" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g class="art">
-        <g id="animal">
-          <use href="./walrus.svg#inspector" width="470" height="400"/>
-        </g>
-        <g id="glass">
-          <use href="./walrus.svg#handle" width="232" height="90" x="108" y="-45"/>
-          <circle r="118" fill="#e8a23e"/>
-          <circle r="112" fill="var(--gold)"/>
-          <circle r="101" fill="#fffdf3"/>
-          <path d="M-79-70a106 106 0 0 1 81-36M14-105l11 2" stroke="#fffce6" fill="none" stroke-width="5"/>
-          <path d="M-88-24q7-36 37-52M-90-10v6" stroke="#eee5cb" stroke-width="6" fill="none"/>
-        </g>
-        <g id="flipper">
-          <use href="./walrus.svg#grip" width="140" height="106"/>
-        </g>
-      </g>
-
-      <g id="first" class="edit">
-        <rect class="clear"/><rect class="hit"/>
-        <text class="letter"></text><text class="label"></text>
-        <text class="stamp" xml:space="preserve"></text>
-      </g>
-      <g id="second">
-        <g id="arrival" class="edit">
-          <rect class="clear"/><rect class="hit"/>
-          <text class="letter"></text><text class="label"></text>
-          <text class="stamp" xml:space="preserve"></text>
-        </g>
-      </g>
-      <g id="badge">
-        <path d="M4 0H215Q219 0 219 5V70Q219 76 214 76H5Q0 76 0 71V5Q0 0 4 0Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
-        <path d="M0 35h219M91 0v35" stroke="var(--ink)" stroke-width="2"/>
-        <text id="row" x="46" y="24"></text>
-        <text id="keeps" x="155" y="24"></text>
-        <text id="subject" x="110" y="62"></text>
-      </g>
-    </svg>
+  <section id="poster" aria-labelledby="title">
+    <header>
+      <div>A note on <a href="https://turbopuffer.com/docs/quickstart#conditional-writes" target="_blank" rel="noopener noreferrer">turbopuffer’s quickstart</a>, <span>by Abdallah Safi</span></div>
+      <button id="motion" hidden type="button" aria-label="Pause"></button>
+    </header>
+    <div class="intro">
+      <h1 id="title"><span id="lead">New York’s edits lose for</span> <em id="outcome">4 hours.</em></h1>
+      <p>The quickstart should keep newer edits.</p>
+      <p class="note"><a href="https://turbopuffer.com/docs/schema#param-type" target="_blank" rel="noopener noreferrer">Docs imply updated_at defaults to string.</a> I haven’t run this live.</p>
+    </div>
+    <div class="work">
+      <div class="inputs">
+        <div class="presets">
+          <span>Example edits</span>
+          <div role="group" aria-label="Example edits"><button disabled type="button" aria-pressed="true">New York</button><button disabled type="button" aria-pressed="false">Fractions</button><button disabled type="button" aria-pressed="false">Older</button></div>
+        </div>
+        <div id="edit-a" class="edit">
+    <label for="a">A</label>
+    <div class="field">
+      <div id="show-a" aria-hidden="true">2024-04-16T0<mark>9</mark>:27:32Z</div>
+      <input id="a" value="2024-04-16T09:27:32Z" aria-label="First edit A" aria-describedby="error-a" autocomplete="off" autocapitalize="off" spellcheck="false" readonly>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15 16 3l5 5-12 12-6 1zm10-10 5 5M4 15l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+    <span class="error" id="error-a"></span>
   </div>
-  <div class="bar">
-    <p id="reason"></p>
-    <button role="switch" aria-checked="false" type="button" id="switch">
-      <span class="toggle" aria-hidden="true"></span>
-      <span><b id="action"></b><small id="hint"></small></span>
-    </button>
+        <div id="edit-b" class="edit">
+    <label for="b">B</label>
+    <div class="field">
+      <div id="show-b" aria-hidden="true">2024-04-16T0<mark>5</mark>:27:33-04:00</div>
+      <input id="b" value="2024-04-16T05:27:33-04:00" aria-label="Incoming edit B" aria-describedby="error-b" autocomplete="off" autocapitalize="off" spellcheck="false" readonly>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15 16 3l5 5-12 12-6 1zm10-10 5 5M4 15l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+    <span class="error" id="error-b"></span>
   </div>
-  <footer>
-    <span id="independent"></span>
-    <nav><a id="schema" target="_blank" rel="noopener noreferrer"></a><a id="filter" target="_blank" rel="noopener noreferrer"></a></nav>
-  </footer>
-  <div id="status" role="status" class="sr"></div>
+        <div class="decisions">
+          <span>Text <span class="sr">keeps</span><i></i><b id="asText">A</b></span>
+          <span>Time <span class="sr">keeps</span><i></i><b id="asTime">B</b> <strong id="gap">+1s</strong></span>
+        </div>
+      </div>
+      <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 422" aria-hidden="true" id="scene" stroke="#24221f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(238 9)">
+    <!-- Broad shoulders and the folds below the chin -->
+    <path fill="#b96b40" d="M59 388Q36 344 74 315L125 282C78 236 84 145 121 99L312 65Q368 93 372 189C376 255 431 250 442 329Q448 363 437 388Z"/>
+    <path fill="#843c28" stroke="none" d="M427 386H339C389 358 376 295 374 277Q428 304 427 386M137 277Q215 299 312 231Q311 289 200 312Q147 315 137 277"/>
+    <path fill="#673426" d="M116 236Q183 299 275 210L258 259Q199 322 127 274Z"/>
+    <path fill="#d98b5b" d="M60 388Q45 318 135 291L151 286Q196 310 293 264Q281 286 259 306Q321 320 329 388"/>
+    <path d="M174 309q47 10 85-3M268 263q66-32 59-99M333 218q13-19 12-35M371 284q18 9 19 19M76 368q13-35 45-38" fill="none" stroke-width="3"/>
+    <path d="M373 298Q365 326 317 342Q265 357 278 381Q304 398 371 383Q420 367 414 331" fill="#b96b40"/>
+    <path d="M364 362q-41 4-58 18m75-13q-19 10-30 10" fill="none" stroke-width="3"/>
+    <g id="head">
+    <!-- Cap -->
+    <path fill="#3456c2" d="M96 95C104 65 132 34 211 21Q279 1 336 43Q363 62 359 108L335 127Q242 76 96 95Z"/>
+    <path d="M138 96Q159 41 217 22M224 22Q306 31 309 103M339 68l6 11m-20-19 5 9" fill="none" stroke-width="3"/>
+    <ellipse fill="#254294" cx="220" cy="19" rx="16" ry="7" transform="rotate(-8 220 19)"/>
+    <path fill="#273f94" d="M98 88Q243 52 358 102L354 127Q235 74 100 110Z"/>
+    <path fill="#4a70db" d="M341 122Q290 86 175 94C103 98 99 132 28 109C-7 98 51 67 119 65Q249 60 341 122Z"/>
+    <path d="M39 100q26-22 78-23M133 77h11" stroke="#92aafb" fill="none" stroke-width="3"/>
+    <path d="M46 115Q146 92 259 97Q151 84 112 94Z" fill="#24221f"/>
+    <g id="eyes">
+    <!-- Eyes and brows -->
+    <path d="M102 157Q88 130 112 114Q137 100 148 142M197 146Q196 113 227 113Q260 115 253 153Q249 166 239 171" fill="#fffdf3"/>
+    <g id="pupils">
+    <ellipse fill="#24221f" cx="114" cy="141" rx="10" ry="13"/>
+    <ellipse fill="#24221f" cx="212" cy="146" rx="11" ry="14"/>
+    <path d="M110 136h1m97 4h1" stroke="white" stroke-width="5"/>
+    </g>
+    </g>
+    <path id="closed" d="M97 130q18 15 42-2m62 8q18 19 48-1" stroke-width="6" fill="none"/>
+    <path d="M98 110q21-14 36-4M203 101q34-10 55 11" fill="none" stroke-width="7"/>
+    <ellipse cx="287" cy="172" rx="24" ry="12" fill="#f08b66" stroke="none"/>
+    <path d="M281 164l-5 9m16-7-6 10m15-8-4 8" stroke-width="2.6"/>
+    <!-- Tusks -->
+    <path d="M83 203Q72 291 115 348Q126 362 123 336Q119 256 144 214ZM216 220Q196 294 244 363Q255 378 254 354Q247 300 278 208Z" fill="#fffbdf"/>
+    <path d="M96 246q1 36 13 65M224 255q-2 30 14 68" stroke="#d7c9a4" stroke-width="5" fill="none"/>
+    <!-- Muzzle -->
+    <path d="M145 151C77 119 28 171 58 218Q82 251 146 221C181 269 285 250 288 206Q288 134 167 148Z" fill="#eeb783"/>
+    <path d="M142 177q-4 31 4 44" fill="none"/>
+    <path d="M103 155C83 113 200 129 183 156Q166 181 143 180Q119 180 103 155Z" fill="#322825"/>
+    <path d="M112 147q6-5 22-5" stroke="#927262" stroke-width="5" fill="none"/>
+    <g fill="none" stroke-width="3">
+      <path d="M88 180Q53 157 18 162M83 193q-42-5-73 5M91 205Q46 216 26 241M201 179Q248 153 316 165M211 195q59-5 115 18M203 210q56 11 87 44"/>
+      <path stroke-width="5" stroke-dasharray="0 14" d="M108 184l-12 26m26-19-3 19M170 192l-2 27m19-32 3 38m35-26 15 16"/>
+    </g>
+    </g>
+    <path d="M14 389H455" stroke-width="5"/>
+
+  </g>
+  <g id="glass">
+    <g transform="translate(134 145) rotate(41)">
+      <path d="M87 -17H236Q267 -5 239 22H87Z" fill="#304fa9"/>
+      <path d="M109 -23H146V23H109ZM218 -21Q252 -25 252 1Q252 25 218 23Z" fill="#ffcf46"/>
+      <circle r="115" fill="#e9a535"/>
+      <circle r="108" fill="#ffcf46"/>
+      <circle r="96" fill="#fffefa"/>
+      <path d="M-98-28q11-42 58-65m12-5 10-2" stroke="white" stroke-width="5" fill="none"/>
+    </g>
+    <path d="M63 145H205" stroke="#cdc7b7" stroke-width="2"/>
+    <g id="letters" stroke="none" text-anchor="middle">
+      <text x="134" y="132" id="large-a" fill="#304fa9">9</text>
+      <text x="134" y="213" id="large-b" fill="#ae341d">5</text>
+    </g>
+  </g>
+  <!-- One flipper holds the lens. The other brings down the stamp. -->
+  <path d="M316 305Q281 288 242 284C201 282 203 256 241 250Q215 243 203 226Q193 205 224 206Q269 208 295 228L318 244" fill="#b96b40"/>
+  <path d="M241 250q29 7 49 18m-62-47 36 15" fill="none" stroke-width="3"/>
+  <g transform="translate(8 312) rotate(-7 135 38)">
+    <g id="ink">
+      <rect x="1" y="0" width="269" height="82" rx="8" fill="#fff8e8" stroke-width="6"/>
+      <path d="M14 12H256M14 70H256" stroke-width="2"/>
+      <text x="135" y="55" id="verdict" text-anchor="middle" stroke="none">B SKIPPED</text>
+    </g>
+  </g>
+  <g id="press">
+    <path d="M113 337V299Q59 217 143 213Q226 218 172 299V337" fill="#354fb1"/>
+    <path d="M180 239Q233 221 321 276L370 323Q327 354 240 298Q171 292 139 268Q95 237 180 239Z" fill="#be7247"/>
+    <path d="M170 254q48 8 78 24" fill="none"/>
+    <path fill="#edb747" d="M14 324H276V380H14Z"/>
+    <path fill="#47372a" d="M21 362H270V383H21Z"/>
+  </g>
+</svg>
+</div>
+      <div class="actions">
+        <button id="switch" role="switch" type="button" aria-checked="false" disabled>
+          <span class="toggle"></span><span><b>Declare datetime</b><small>On the first write with updated_at</small></span>
+        </button>
+        <a href="#fix">Fix <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15M3 10l7 7 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+      </div>
+    </div>
+    <div class="sr" id="status" role="status">B arrives second. Text keeps A. Time keeps B. B is 1 s newer. B SKIPPED.</div>
+  </section>
+  <section id="fix" aria-labelledby="fixTitle" tabindex="-1">
+    <div class="story">
+      <h2 id="fixTitle">One line for the quickstart</h2>
+      <p id="why">As text, “5” comes before “9”. B is 1 s newer than A.</p>
+      <p id="window">On 2024-04-16, New York was 4 hours behind UTC. With A fixed, every whole-second edit from 05:27:33-04:00 through 09:27:32-04:00 loses as text. 09:27:33-04:00 wins.</p>
+      <p id="java" hidden>In Java, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Instant.html#toString()" target="_blank" rel="noopener noreferrer">Instant.toString()</a> can produce both endings <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/format/DateTimeFormatter.html#ISO_INSTANT" target="_blank" rel="noopener noreferrer">with or without fractional seconds.</a></p>
+      <p>Text order works with a fixed offset, format and fractional precision.</p>
+      <p>Add the highlighted line the first time you send updated_at. Check <a href="https://turbopuffer.com/docs/write#responsefield-rows_affected" target="_blank" rel="noopener noreferrer"><code>rows_affected</code></a>. A retry with the same timestamp changes nothing by design.</p>
+    </div>
+    <div class="patch">
+      <div><a href="https://turbopuffer.com/docs/quickstart#conditional-writes" target="_blank" rel="noopener noreferrer">Conditional write</a>
+        <button type="button" id="copyDiff" hidden>Copy diff</button>
+        <button type="button" id="copy" hidden>Copy JSON</button>
+      </div>
+      <span id="feedback" role="status"></span>
+      <textarea id="manual" readonly hidden aria-label="Copy the selected text manually."></textarea>
+      <pre tabindex="0"><code id="payload">{
+<mark>  "schema": {"updated_at": "datetime"},</mark>
+  "upsert_rows": [
+    {"id": 1, "text": "updated walrus", "category": ["mammal"],
+     "updated_at": "2024-04-16T09:27:32Z"}
+  ],
+  "upsert_condition": [
+    "Or", [
+      ["updated_at", "Lt", {"$ref_new": "updated_at"}],
+      ["updated_at", "Eq", null]
+    ]
+  ],
+  "distance_metric": "cosine_distance"
+}</code></pre>
+    </div>
+    <footer><div><a href="https://turbopuffer.com/docs/schema#param-type" target="_blank" rel="noopener noreferrer">Schema</a><q>turbopuffer infers the string, int, and bool types</q></div><div><a href="https://turbopuffer.com/docs/filtering#param-Lt" target="_blank" rel="noopener noreferrer">Less than</a><q>For strings, lexicographic less-than. For datetimes, numeric less-than on millisecond representation.</q></div><div><a href="https://turbopuffer.com/docs/schema#change-the-schema" target="_blank" rel="noopener noreferrer">Changing types</a><q>You can't change other index settings or attribute types, or delete attributes, in place.</q></div>
+    <small>Unsolicited example. No database calls. Your edits stay in this tab.</small></footer>
+  </section>
 </main>
 </body>
 </html>
