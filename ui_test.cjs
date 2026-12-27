@@ -49,8 +49,8 @@ async function inspect(browser,name,width,height) {
   const btn=page.locator('#switch'), b=page.locator('#b'), a=page.locator('#a')
   const preset=i=>page.locator('.presets button').nth(i)
   const check=async (text,time,gap,typed)=>{
-    assert.equal(await page.locator('#asText').textContent(),text+' kept')
-    assert.equal(await page.locator('#asTime').textContent(),time+' kept')
+    assert.equal(await page.locator('#asText').textContent(),'keeps '+text)
+    assert.equal(await page.locator('#asTime').textContent(),'keeps '+time)
     assert.equal(await page.locator('#gap').textContent(),gap)
     assert.equal(await btn.getAttribute('aria-checked'),String(typed))
     assert.equal(await page.locator('#verdict').textContent(),(typed?time:text)==='B'?'B SAVED':'B SKIPPED')
@@ -63,6 +63,23 @@ async function inspect(browser,name,width,height) {
   assert.equal(await page.evaluate(()=>document.getAnimations().length),0)
   await check('A','B','+1s',false)
   const words=await layout(page,width,height)
+  assert.equal(await page.locator('#title').textContent(),'4 hours of edits could be skipped.')
+  assert.equal(await page.locator('.note').textContent(),'Docs suggest undeclared timestamps are text. Not run live.')
+  assert.equal(await page.locator('#status').textContent(),'B arrives second. As text, it keeps A. As time, it keeps B. B SKIPPED.')
+  assert.equal(await page.locator('#copyRepro').textContent(),'Copy test')
+  const intro=await page.evaluate(()=>{
+    const lines=selector=>{
+      const el=document.querySelector(selector)
+      return Math.round(el.getBoundingClientRect().height/parseFloat(getComputedStyle(el).lineHeight))
+    }
+    const note=document.querySelector('.note')
+    return {headline:lines('h1'),note:lines('.note'),size:parseFloat(getComputedStyle(note).fontSize),
+            clipped:note.scrollWidth>note.clientWidth || document.querySelector('h1').scrollWidth>innerWidth}
+  })
+  console.log(width,'intro',intro)
+  assert.equal(intro.headline,phone?2:1)
+  assert.equal(intro.note,phone?2:1)
+  assert.ok(!intro.clipped && intro.size>=(phone?14:16))
   await shot('initial')
   if(dest){
     await page.screenshot({path:path.join(dest,width+'.png')})
@@ -104,10 +121,10 @@ async function inspect(browser,name,width,height) {
   await check('B','A','−27min 32s',true)
   await b.fill('2024-04-16T09:27:32')
   assert.equal(await btn.isDisabled(),true)
-  assert.match(await page.locator('#error-b').textContent(),/offset/)
+  assert.equal(await page.locator('#error-b').textContent(),'Needs a zone at the end, like Z or -04:00.')
   await shot('bad')
   await a.fill('2023-02-29T00:00:00Z')
-  assert.equal(await page.locator('#error-a').textContent(),'That date doesn’t exist.')
+  assert.equal(await page.locator('#error-a').textContent(),'That date isn’t on the calendar.')
   await a.fill(' 2024-04-16T09:27:32Z ')
   await b.fill(' 2024-04-16T09:27:32.123456+00:00 ')
   await b.press('Enter')
@@ -115,7 +132,7 @@ async function inspect(browser,name,width,height) {
   await shot('python')
   await a.fill('2024-04-16T09:27:32.123456001+00:00')
   await a.press('Enter')
-  assert.equal(await page.locator('#asText').textContent(),'A kept')
+  assert.equal(await page.locator('#asText').textContent(),'keeps A')
   assert.match(await page.locator('#asTime').textContent(),/same ms/)
   assert.equal(await page.locator('#verdict').textContent(),'UNCLEAR')
   await shot('precision')

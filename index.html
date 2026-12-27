@@ -32,9 +32,9 @@
       <button id="motion" hidden type="button" aria-label="Pause"></button>
     </header>
     <div class="intro">
-      <p>The quickstart keeps an edit only if updated_at is newer.</p>
-      <h1 id="title"><span id="lead">4 hours of edits</span> <em id="outcome">skipped.</em></h1>
-      <p class="note"><a href="https://turbopuffer.com/docs/schema#attributes" target="_blank" rel="noopener noreferrer">Docs imply string.</a> Untested live.</p>
+      <p>Only a newer updated_at should win.</p>
+      <h1 id="title"><span id="lead">4 hours of edits</span> <em id="outcome">could be skipped.</em></h1>
+      <p class="note"><a href="https://turbopuffer.com/docs/schema#attributes" target="_blank" rel="noopener noreferrer">Docs suggest undeclared timestamps are text.</a> Not run live.</p>
     </div>
     <div class="work">
       <div class="inputs">
@@ -61,8 +61,8 @@
     <span class="error" id="error-b"></span>
   </div>
         <div class="decisions">
-          <span>As text <b id="asText">A kept</b><i id="match" role="img" aria-label="Conflicts with time order"></i></span>
-          <span>As time <b id="asTime">B kept</b> <strong id="gap">+1s</strong></span>
+          <span>Text: <b id="asText">keeps A</b><i id="match" role="img" aria-label="Conflicts with time order"></i></span>
+          <span>Time: <b id="asTime">keeps B</b> <strong id="gap">+1s</strong></span>
         </div>
       </div>
       <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 422" aria-hidden="true" id="scene" stroke="#24221f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
@@ -151,30 +151,30 @@
 </div>
       <div class="actions">
         <button id="switch" role="switch" type="button" aria-checked="false" disabled>
-          <span class="toggle"></span><span><b>Declare datetime</b><small>First write with updated_at</small></span>
+          <span class="toggle"></span><span><b>Declare datetime</b><small>On the first write</small></span>
         </button>
         <a href="#fix">Fix <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15M3 10l7 7 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
       </div>
     </div>
-    <div class="sr" id="status" role="status">B arrives second. As text, A kept. As time, B kept. B SKIPPED.</div>
+    <div class="sr" id="status" role="status">B arrives second. As text, it keeps A. As time, it keeps B. B SKIPPED.</div>
   </section>
   <section id="fix" aria-labelledby="fixTitle" tabindex="-1">
     <div class="story">
       <h2 id="fixTitle">One line for the quickstart</h2>
       <p id="why">As text, “5” comes before “9”. B is 1 s newer than A.</p>
-      <p id="window">On 2024-04-16, a New York laptop writes local time, 4 hours behind UTC. With A fixed, text order skips every whole-second edit from 05:27:33-04:00 through 09:27:32-04:00. 09:27:33-04:00 wins.</p>
+      <p id="window">On 2024-04-16, a New York laptop writes local time, 4 hours behind UTC. Against A, text order skips the laptop’s edits from 05:27:33-04:00 through 09:27:32-04:00. Its first edit to get through is 09:27:33-04:00.</p>
       <p id="go" hidden><a href="https://pkg.go.dev/time#RFC3339Nano" target="_blank" rel="noopener noreferrer">Go’s RFC3339Nano</a> drops trailing zeros. Its docs warn that timestamps “may not sort correctly once formatted”.</p>
-      <p>Text order works if every writer uses the same format, offset and number of fractional digits.</p>
-      <p>Add the highlighted line the first time you send updated_at. Check <a href="https://turbopuffer.com/docs/write#responsefield-rows_affected" target="_blank" rel="noopener noreferrer"><code>rows_affected</code></a>. An identical retry changes nothing by design.</p>
-      <p><a href="https://turbopuffer.com/docs/schema#change-the-schema" target="_blank" rel="noopener noreferrer">An existing attribute’s type can’t change in place.</a> Use a new datetime attribute, or export and rewrite the data in a new namespace.</p>
+      <p>If every writer uses the same format, offset and number of fractional digits, text order works fine.</p>
+      <p>Add the highlighted line the first time you send updated_at. To see if an edit landed, check <a href="https://turbopuffer.com/docs/write#responsefield-rows_affected" target="_blank" rel="noopener noreferrer"><code>rows_affected</code></a>. Expect no change on an identical retry, since it isn’t newer.</p>
+      <p><a href="https://turbopuffer.com/docs/schema#change-the-schema" target="_blank" rel="noopener noreferrer">You can’t change an existing attribute’s type in place.</a> Instead, add a new datetime attribute, or export and rewrite the data into a fresh namespace.</p>
     </div>
     <div class="patch">
       <div><a href="https://turbopuffer.com/docs/quickstart#conditional-writes" target="_blank" rel="noopener noreferrer">Conditional write</a>
-        <button type="button" id="copyRepro" hidden>Copy repro</button>
+        <button type="button" id="copyRepro" hidden>Copy test</button>
         <button type="button" id="copyDiff" hidden>Copy diff</button>
         <button type="button" id="copy" hidden>Copy JSON</button>
       </div>
-      <p class="repro-note">Copy repro uses your two timestamps. The counts are expected, never run live.</p>
+      <p class="repro-note">Copy test builds HTTP requests from your two timestamps. The counts are expected, never run live.</p>
       <span id="feedback" role="status"></span>
       <textarea wrap="off" id="manual" readonly hidden aria-label="Copy the selected text manually."></textarea>
       <pre tabindex="0"><code id="payload">{

@@ -18,7 +18,7 @@ Enter a date, uppercase T, time through seconds, an optional fraction of one to 
 
 ## What the buttons copy
 
-**Copy JSON** gives the guide’s request with one schema line added. **Copy diff** marks that line with a plus. **Copy repro** uses the timestamps on screen in two pairs of HTTP requests. Each pair writes A, then B, to the same ID in its own fresh namespace. Only the first write in the datetime pair sets the schema. The examples omit vectors and include a short edit label so you can tell the versions apart.
+**Copy JSON** gives the guide’s request with one schema line added. **Copy diff** marks that line with a plus. **Copy test** uses the timestamps on screen in two pairs of HTTP requests. Each pair writes A, then B, to the same ID in its own fresh namespace. Only the first write in the datetime pair sets the schema. The examples omit vectors and include a short edit label so you can tell the versions apart.
 
 The comments give expected [rows_affected](https://turbopuffer.com/docs/write#responsefield-rows_affected) counts. For the April preset they are 1 then 0 with inferred text, and 1 then 1 with declared datetime. The scratch file leaves the regional host, authentication and two unused namespace names to the reader. The page only copies the requests. If the clipboard is unavailable it selects the text for manual copying.
 
