@@ -1,0 +1,106 @@
+:root {
+  --ink: #23211e;
+  --paper: #fff9e9;
+  --gold: #ffcf46;
+  --blue: #314fab;
+  --signal: #c03921;
+  --mark: #ffb5a0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+body.accepted { --signal: #257040; --mark: #a0dc9f }
+main { width: min(89%, 1160px); margin: 0 auto; padding: clamp(20px,4vh,48px) 0 20px }
+header, footer, .bar, #guide, #switch, nav, #motion { display: flex; align-items: center }
+header, footer, .bar { justify-content: space-between }
+a { color: inherit; text-underline-offset: 3px }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0 }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px }
+header { border-bottom: 2px solid; padding-bottom: 14px }
+#guide { text-decoration: none; gap: 11px; font-size: 16px }
+#guide strong { font: bold 18px "Courier New", monospace; letter-spacing: -.045em }
+#guideText { border-left: 1px solid; padding-left: 12px }
+#guide:hover #guideText { text-decoration: underline }
+#motion { gap: 8px; min-height: 44px; justify-content: end; font-size: 15px }
+#motion[hidden] { display: none }
+#motion i { width: 10px; height: 13px; border-inline: 3px solid }
+.paused #motion i { border: 7px solid transparent; border-left: 11px solid; width: 0 }
+h1 { text-align: center; font: 700 clamp(43px,6.65vw,91px)/1.07 Georgia,"Liberation Serif",serif; letter-spacing: -.063em; margin: clamp(22px,4vh,40px) 0 12px }
+h1 em { color: var(--signal); white-space: nowrap }
+.caveat { font-size: clamp(14px,1.1vw,16px); text-align: center; color: #645f55; line-height: 1.5; margin: 0 }
+#stage { margin: clamp(10px,2vh,24px) 0 4px }
+#scene { width: 100%; display: block; overflow: visible; fill: var(--ink) }
+.art { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
+.stamp { font: bold 43px "Courier New", monospace; font-kerning: none }
+.letter, .label { font-size: 21px; font-weight: bold }
+.letter { text-anchor: middle; fill: var(--paper); stroke: var(--blue); stroke-width: 14px; stroke-linejoin: round; paint-order: stroke }
+#second .letter { stroke: var(--signal) }
+.clear { fill: var(--paper) }
+.hit { fill: var(--gold) }
+#second .hit { fill: var(--mark) }
+#badge text { font: bold 20px "Courier New", monospace; text-anchor: middle }
+#keeps { fill: var(--signal) }
+#badge #subject { font-weight: 400; font-size: 21px }
+.bar { padding: 20px 15px; border-block: 2px solid; gap: 8px }
+#reason { font: 700 clamp(23px,2.6vw,35px)/1.12 Georgia,"Liberation Serif",serif; letter-spacing: -.035em; margin: 0 }
+#switch { gap: 17px; text-align: left; min-height: 55px }
+#switch b { display: block; font-size: clamp(18px,1.7vw,23px); letter-spacing: -.03em }
+#switch small { color: #635d50; font-size: 15px; display: block; margin-top: 3px }
+.toggle { width: 78px; height: 42px; border: 3px solid; border-radius: 42px; box-shadow: 0 3px var(--ink); background: var(--gold); padding: 3px }
+.toggle::before { content: ""; display: block; width: 25px; height: 25px; border-radius: 50%; border: 3px solid; background: #fffefa; transition: transform .18s }
+#switch:hover .toggle { background: #ffb733 }
+#switch[aria-checked=true] .toggle { background: #90d494 }
+#switch[aria-checked=true] .toggle::before { transform: translateX(35px) }
+footer { padding-top: 18px; color: #645f55; font-size: 14px }
+nav { gap: 22px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+@keyframes bounce {
+  0%, 10%, 60%, 100% { transform: translateX(0) }
+  18% { transform: translateX(0.55%) }
+  24% { transform: translateX(-1.8%) }
+  30% { transform: translateX(.3%) }
+  36% { transform: translateX(0) }
+}
+@keyframes accept {
+  0%, 6%, 40%, 100% { transform: translateY(0) }
+  20% { transform: translateY(-6%) }
+  30% { transform: translateY(1%) }
+}
+@keyframes accent {
+  0%, 11%, 42%, 100% { transform: scale(1) }
+  21% { transform: scale(1.38) }
+}
+#arrival { animation: bounce 4.6s infinite }
+.accepted #arrival { animation-name: accept }
+.hit { transform-box: fill-box; transform-origin: center; animation: accent 4.6s infinite }
+.paused #scene * { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) {
+  #scene * { animation: none }
+  .toggle::before { transition: none }
+}
+@media (max-width: 720px) {
+  main { width: min(91%, 460px); padding-top: 12px }
+  header { padding-bottom: 7px; min-height: 52px }
+  #guide { font-size: 14px; gap: 7px }
+  #guide strong { font-size: 15px }
+  #guide svg:first-child { width: 24px }
+  #guideText { padding-left: 7px }
+  #motion { font-size: 13px; gap: 6px }
+  h1 { font-size: clamp(40px,12.7vw,58px); line-height: 1; margin: 20px 0 10px }
+  h1 em { display: block }
+  .caveat { font-size: 13px; line-height: 1.4; padding-inline: 3px }
+  #stage { margin: 10px 0 0 }
+  .stamp { font-size: 23px }
+  .letter, .label { font-size: 14px }
+  .letter { stroke-width: 9px }
+  .bar { flex-direction: column; gap: 12px; padding: 13px 0 16px }
+  #reason { font-size: 24px }
+  #switch b { font-size: 19px }
+  #switch small { font-size: 14px }
+  .toggle { width: 70px; height: 39px; padding: 2px }
+  #switch[aria-checked=true] .toggle::before { transform: translateX(29px) }
+  footer { padding-top: 12px; font-size: 12px; flex-wrap: wrap; gap: 10px; justify-content: center }
+  nav { gap: 24px }
+}

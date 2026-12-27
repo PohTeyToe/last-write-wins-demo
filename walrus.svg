@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="inspector" viewBox="0 0 470 400" stroke="#24221f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Broad shoulders and the folds below the chin -->
+    <path fill="#b96b40" d="M59 388Q36 344 74 315L125 282C78 236 84 145 121 99L312 65Q368 93 372 189C376 255 431 250 442 329Q448 363 437 388Z"/>
+    <path fill="#843c28" stroke="none" d="M427 386H339C389 358 376 295 374 277Q428 304 427 386M137 277Q215 299 312 231Q311 289 200 312Q147 315 137 277"/>
+    <path fill="#673426" d="M116 236Q183 299 275 210L258 259Q199 322 127 274Z"/>
+    <path fill="#d98b5b" d="M60 388Q45 318 135 291L151 286Q196 310 293 264Q281 286 259 306Q321 320 329 388"/>
+    <path d="M174 309q47 10 85-3M268 263q66-32 59-99M333 218q13-19 12-35M371 284q18 9 19 19M76 368q13-35 45-38" fill="none" stroke-width="3"/>
+    <path d="M282 329q66-31 96 7Q399 361 392 388H255" fill="#b96b40"/>
+    <path d="M361 368q-9-22-45-19m27 34q-9-18-41-14" fill="none" stroke-width="3"/>
+    <!-- Cap -->
+    <path fill="#3456c2" d="M96 95C104 65 132 34 211 21Q279 1 336 43Q363 62 359 108L335 127Q242 76 96 95Z"/>
+    <path d="M138 96Q159 41 217 22M224 22Q306 31 309 103M339 68l6 11m-20-19 5 9" fill="none" stroke-width="3"/>
+    <ellipse fill="#254294" cx="220" cy="19" rx="16" ry="7" transform="rotate(-8 220 19)"/>
+    <path fill="#273f94" d="M98 88Q243 52 358 102L354 127Q235 74 100 110Z"/>
+    <path fill="#4a70db" d="M341 122Q290 86 175 94C103 98 99 132 28 109C-7 98 51 67 119 65Q249 60 341 122Z"/>
+    <path d="M39 100q26-22 78-23M133 77h11" stroke="#92aafb" fill="none" stroke-width="3"/>
+    <path d="M46 115Q146 92 259 97Q151 84 112 94Z" fill="#24221f"/>
+    <!-- Eyes and brows -->
+    <path d="M102 157Q88 130 112 114Q137 100 148 142M197 146Q196 113 227 113Q260 115 253 153Q249 166 239 171" fill="#fffdf3"/>
+    <ellipse fill="#24221f" cx="114" cy="141" rx="10" ry="13"/>
+    <ellipse fill="#24221f" cx="212" cy="146" rx="11" ry="14"/>
+    <path d="M110 136h1m97 4h1" stroke="white" stroke-width="5"/>
+    <path d="M98 110q21-14 36-4M203 101q34-10 55 11" fill="none" stroke-width="7"/>
+    <ellipse cx="287" cy="172" rx="24" ry="12" fill="#f08b66" stroke="none"/>
+    <path d="M281 164l-5 9m16-7-6 10m15-8-4 8" stroke-width="2.6"/>
+    <!-- Tusks -->
+    <path d="M81 202Q61 257 92 311Q99 323 102 305Q108 238 131 214M218 222Q194 291 231 328Q237 337 241 322Q244 271 270 210Z" fill="#fffbdf"/>
+    <path d="M85 236q-5 20 1 42M227 244q-5 28 1 43" stroke="#d7c9a4" stroke-width="5" fill="none"/>
+    <!-- Muzzle -->
+    <path d="M145 151C77 119 28 171 58 218Q82 251 146 221C181 269 285 250 288 206Q288 134 167 148Z" fill="#eeb783"/>
+    <path d="M142 177q-4 31 4 44" fill="none"/>
+    <path d="M103 155C83 113 200 129 183 156Q166 181 143 180Q119 180 103 155Z" fill="#322825"/>
+    <path d="M112 147q6-5 22-5" stroke="#927262" stroke-width="5" fill="none"/>
+    <g fill="none" stroke-width="3">
+      <path d="M88 180Q53 157 18 162M83 193q-42-5-73 5M91 205Q46 216 26 241M201 179Q248 153 316 165M211 195q59-5 115 18M203 210q56 11 87 44"/>
+      <path stroke-width="5" stroke-dasharray="0 14" d="M108 184l-12 26m26-19-3 19M170 192l-2 27m19-32 3 38m35-26 15 16"/>
+    </g>
+    <path d="M14 389H455" stroke-width="5"/>
+  </symbol>
+  <symbol id="handle" viewBox="0 0 232 90" stroke="#24221f" stroke-width="4" stroke-linejoin="round">
+    <path fill="#df8e28" d="M1 32H47V58H1Z"/>
+    <path fill="#3b53b9" d="M32 21 193 13Q228 14 228 45Q228 76 193 77L32 69Z"/>
+    <path fill="#ffd357" d="M28 18H50V72H28ZM188 13Q228 10 228 45Q228 78 188 77Z"/>
+    <path d="M64 33 176 29" stroke="#859cf4" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="grip" viewBox="0 0 140 106" stroke="#24221f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#be7147" d="M6 47C1 21 14 2 43 9C62 0 72 5 83 12Q139 5 133 67Q129 104 75 98Q24 95 6 47Z"/>
+    <path d="M40 12Q19 57 62 73M84 13Q63 58 102 72" fill="none" stroke-width="3"/>
+    <path d="M18 41v7m30-20-2 9m51-12-2 10" stroke="#eda56d" stroke-width="5"/>
+  </symbol>
+</svg>
